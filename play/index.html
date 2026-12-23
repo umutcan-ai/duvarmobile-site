@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060a0e">
+<title>Android games by Duvar Mobile | RUNVOK, Trap Run Rivals and Fill Jars</title>
+<link rel="canonical" href="https://duvarmobile.com/play/">
+<meta name="description" data-t-content="{android} · RUNVOK, Trap Run Rivals, Fill Jars · {watch} · {download}" content="Android games · RUNVOK, Trap Run Rivals, Fill Jars · Gameplay · Download on Google Play">
+<style>
+@font-face{font-family:Barlow;src:url("media/heading.woff") format("woff");font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url("media/body.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("media/bold.woff") format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--ember:#ff973e;--paper:#f8fafb;--edge:rgba(204,226,255,.15);--muted:#bfccd7;--accent:#ff881a}
+*{box-sizing:border-box}
+body{margin:0;background:#060a0e;color:var(--paper);font:16px/1.5 Inter,Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{background:none;cursor:pointer;border:0;padding:0;font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb360;outline-offset:4px}
+[hidden]{display:none!important}
+header,.intro,.games,footer{width:min(91%,1110px);margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center}
+header{height:83px;position:relative;z-index:1}
+header a,footer a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.brand {width:221px;mix-blend-mode:screen;margin-left:-5px}
+.brand img{display:block;width:100%;height:auto}
+.contact{color:#f2f3f5}
+.contact svg{width:17px;stroke:var(--ember)}
+.intro{position:relative;padding:38px 0 46px;isolation:isolate}
+.intro::before{content:"";position:absolute;right:-4%;top:-35%;width:68%;height:163%;z-index:-1;background:linear-gradient(90deg,#060a0e 2%,transparent 59%),linear-gradient(#060a0e 0%,transparent 29%,transparent 64%,#060a0e 100%),url("../assets/duvarmobile-world.webp") right 71%/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 90%,transparent 100%)}
+.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.17em;text-transform:uppercase;display:flex;align-items:center;gap:12px;color:#e8ecf4}
+.eyebrow:before{content:"";width:28px;height:3px;background:var(--accent);transform:skew(-18deg)}
+h1,h2,p{margin:0}
+h1{font:italic 700 clamp(52px,6.8vw,95px)/1.07 Barlow,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.018em;margin:6px 0 0 -.025em}
+em{color:var(--accent);background:linear-gradient(166deg,#ffc452 10%,#ff710d 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.1em}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px);position:relative}
+article{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:20px;background:linear-gradient(150deg,#1a2530,#0d151e 90%);box-shadow:0 15px 32px #0003;overflow:hidden;--pad:clamp(16px,1.9vw,24px)}
+.preview{display:block;width:100%;height:clamp(141px,14vw,180px);position:relative;overflow:hidden;text-align:left;isolation:isolate}
+.preview:focus-visible{outline-offset:-4px}
+.preview img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s}
+#runvok .preview img{object-position:center 45%}
+.preview::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 50%,#07111c99)}
+.preview span{position:absolute;display:inline-flex;align-items:center;gap:7px;background:#050c13df;padding:6px 10px;border:1px solid #ffffff4f;border-radius:99px;left:16px;bottom:14px;z-index:1;font-size:12px;color:#e1e6eb;font-variant-numeric:tabular-nums}
+.preview svg{width:14px;height:14px}
+.preview b{color:white}
+.info{padding:var(--pad) var(--pad) 20px;flex:1}
+.identity{display:flex;gap:14px;align-items:center}
+.identity img{width:clamp(48px,4.8vw,60px);height:auto;display:block;border-radius:22%;outline:1px solid #fff2;outline-offset:-1px}
+.genre{font-weight:bold;color:var(--ember);font-size:11px;text-transform:uppercase;letter-spacing:.105em}
+h2{font-size:clamp(20px,2.05vw,28px);line-height:1.2;letter-spacing:-.038em;margin-top:4px}
+.info p{color:var(--muted);font-size:15px;line-height:1.5;margin-top:16px}
+.download{display:flex;align-items:center;justify-content:center;gap:9px;min-height:53px;padding:9px 6px;margin:0 var(--pad) var(--pad);background:linear-gradient(168deg,#ffb13f,#ff791b 90%);border:1px solid #ffb04e;color:#130e0a;border-radius:12px;font-size:clamp(13px,1.23vw,16px);font-weight:700;letter-spacing:-.025em;box-shadow:0 1px 0 #ffffff66 inset;transition:filter .16s}
+.download svg{width:19px}
+footer{padding:22px 0 35px;border-top:1px solid var(--edge);margin-top:36px;color:#b1bfcc;gap:12px;flex-wrap:wrap}
+footer small{font-size:12px}
+footer a{font-size:13px;color:#dfe6ec}
+footer svg{width:15px;height:15px}
+@media (hover:hover){.preview:hover img{transform:scale(1.045)}.download:hover{filter:brightness(1.11)}header a:hover,footer a:hover{color:var(--ember)}}
+dialog{background:#101820;border:1px solid var(--edge);border-radius:20px;color:var(--paper);width:min(92vw,420px);padding:18px;box-shadow:0 20px 100px #000a}
+dialog::backdrop{background:#010409db;backdrop-filter:blur(6px)}
+dialog video{display:block;width:100%;aspect-ratio:1;max-height:55dvh;border-radius:12px;background:#030a0f;margin-bottom:16px}
+dialog .download{margin:0}
+.dialogtitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dialogtitle h2{margin:0;font-size:22px}
+.close{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#ffffff15}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){
+ header,.intro,.games,footer{width:min(92%,610px)}
+ header{height:64px}.brand{width:163px}.contact{font-size:13px}
+ .intro{padding:20px 0 27px}.intro::before{width:66%;height:158%;right:-4%;top:-31%;background-position:right 68%}
+ h1{font-size:clamp(38px,9.4vw,61px);margin-top:3px}.eyebrow{font-size:10px;gap:7px}.eyebrow::before{width:18px}
+ .games{grid-template-columns:1fr;gap:13px}
+ article{display:grid;grid-template-columns:clamp(100px,29vw,150px) minmax(0,1fr);grid-template-rows:auto auto;gap:12px 15px;align-items:center;padding:14px;border-radius:16px}
+ .preview{grid-row:1/3;position:relative;height:100%;min-height:123px;border-radius:11px}
+ .preview img{position:absolute;inset:0}.preview span{left:8px;bottom:8px;gap:4px;font-size:11px;padding:4px 8px}
+ .preview b{display:none}
+ .info{padding:0;grid-column:2;align-self:start}.identity img{display:none}
+ .genre{font-size:10px;line-height:1.2}
+ h2{font-size:clamp(19px,4.9vw,24px);margin:3px 0 0;line-height:1.18;letter-spacing:-.03em}
+ .info p{font-size:clamp(13px,3.35vw,15px);line-height:1.37;margin:6px 0 0;color:#c5d1dc}
+ .download{grid-column:2;font-size:clamp(12px,3.13vw,15px);min-height:45px;gap:6px;margin:0;border-radius:10px}
+ .download svg{width:16px;height:16px}
+ article:has(.preview[hidden]){grid-template-columns:1fr}
+ article:has(.preview[hidden]) .info,article:has(.preview[hidden]) .download{grid-column:1}
+ article:has(.preview[hidden]) .identity img{display:block}
+ footer{margin-top:23px;padding-top:17px;justify-content:center;font-size:12px}
+ footer a{font-size:12px}footer small{font-size:11px}
+}
+@media(max-width:425px){
+ .intro{padding:15px 0 22px}.intro::before{width:69%;height:163%}
+ article{padding:11px;gap:10px 12px;grid-template-columns:28vw 1fr}
+ .download{white-space:nowrap;font-size:12px;padding:8px 4px}
+ .contact{font-size:12px}.preview span{bottom:6px;left:6px}
+}
+@media(max-width:366px){
+ .download svg{display:none}.download{font-size:11.5px}.info p{font-size:12.5px}.brand{width:145px}
+ h1{font-size:34px}.intro::before{width:66%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/dm-language.css">
+<script defer src="../assets/dm-language.js"></script>
+</head>
+<body class="dm-play">
+<header>
+ <a class="brand" href="../" data-t-aria-label="Duvar Mobile · {home}" aria-label="Duvar Mobile · Home"><img src="../assets/duvarmobile-logo.webp" alt="Duvar Mobile" width="2172" height="724"></a>
+ <a class="contact" href="mailto:duvarmobile@gmail.com"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg> <span data-t="support">Support</span></a>
+ <label hidden class="dm-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><b aria-hidden="true" data-lang-code>EN</b><select id="dm-language" data-t-aria-label="{language}" aria-label="Language"><option value="auto">Automatic</option><option value="en" lang="en" dir="auto">English</option><option value="tr" lang="tr" dir="auto">Türkçe</option><option value="es" lang="es" dir="auto">Español</option><option value="pt" lang="pt" dir="auto">Português</option><option value="id" lang="id" dir="auto">Bahasa Indonesia</option><option value="vi" lang="vi" dir="auto">Tiếng Việt</option><option value="fil" lang="fil" dir="auto">Filipino</option><option value="hi" lang="hi" dir="auto">हिन्दी</option><option value="de" lang="de" dir="auto">Deutsch</option><option value="fr" lang="fr" dir="auto">Français</option><option value="ar" lang="ar" dir="auto">العربية</option></select></label>
+</header>
+<main>
+ <section class="intro" aria-labelledby="page-title"><div class="eyebrow"><span data-t="android">Android games</span></div><h1 id="page-title"><span data-t="pick">Pick your</span> <em data-t="game">game</em></h1></section>
+ <section class="games" data-t-aria-label="{games} · Google Play" aria-label="Games · Google Play">
+  <article id="runvok" data-game="runvok" aria-labelledby="runvok-name">
+    <button hidden class="preview" type="button" aria-haspopup="dialog" data-t-aria-label="RUNVOK · {watch} (0:10)" aria-label="RUNVOK · Gameplay (0:10)" data-t-data-detail="RUNVOK · {run}" data-detail="RUNVOK · Leap over gaps, dodge traps and use power-ups to beat nine rivals.">
+      <img src="media/runvok-game.webp" alt="" height="292" width="292"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4L20 12 6 20Z" stroke-width="1.5" fill="currentColor"/></svg><b data-t="watch">Gameplay</b> 0:10</span>
+    </button>
+    <div class="info">
+      <div class="identity">
+        <img src="../assets/runvok-icon.png" alt="" width="64" height="64">
+        <div><div class="genre"><span data-t="race">Parkour racing</span></div><h2 id="runvok-name">RUNVOK</h2></div>
+      </div>
+      <p><span data-t="run">Leap over gaps, dodge traps and use power-ups to beat nine rivals.</span></p>
+    </div>
+    <a class="download" href="https://play.google.com/store/apps/details?id=com.runvok" data-t-aria-label="RUNVOK · {download}" aria-label="RUNVOK · Download on Google Play"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-t="download">Download on Google Play</span></a>
+  </article>
+  <article id="trap-run-rivals" data-game="trap-run-rivals" aria-labelledby="trap-run-rivals-name">
+    <button hidden class="preview" type="button" aria-haspopup="dialog" data-t-aria-label="Trap Run Rivals · {watch} (0:10)" aria-label="Trap Run Rivals · Gameplay (0:10)" data-t-data-detail="Trap Run Rivals · {trap}" data-detail="Trap Run Rivals · Pick a route, throw snowballs and leave traps for the runners behind you.">
+      <img src="media/trap-run-rivals-game.webp" alt="" height="292" width="292"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4L20 12 6 20Z" stroke-width="1.5" fill="currentColor"/></svg><b data-t="watch">Gameplay</b> 0:10</span>
+    </button>
+    <div class="info">
+      <div class="identity">
+        <img src="../assets/trap-run-rivals-icon.webp" alt="" width="64" height="64">
+        <div><div class="genre"><span data-t="action">Action racing</span></div><h2 id="trap-run-rivals-name">Trap Run Rivals</h2></div>
+      </div>
+      <p><span data-t="trap">Pick a route, throw snowballs and leave traps for the runners behind you.</span></p>
+    </div>
+    <a class="download" href="https://play.google.com/store/apps/details?id=com.duvarmobile.traprunrivals" data-t-aria-label="Trap Run Rivals · {download}" aria-label="Trap Run Rivals · Download on Google Play"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-t="download">Download on Google Play</span></a>
+  </article>
+  <article id="fill-jars" data-game="fill-jars" aria-labelledby="fill-jars-name">
+    <button hidden class="preview" type="button" aria-haspopup="dialog" data-t-aria-label="Fill Jars · {watch} (0:10)" aria-label="Fill Jars · Gameplay (0:10)" data-t-data-detail="Fill Jars · {fill}" data-detail="Fill Jars · Match the jars to the next color in the stream before the shelf fills up.">
+      <img src="media/fill-jars-game.webp" alt="" height="292" width="292"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4L20 12 6 20Z" stroke-width="1.5" fill="currentColor"/></svg><b data-t="watch">Gameplay</b> 0:10</span>
+    </button>
+    <div class="info">
+      <div class="identity">
+        <img src="../assets/fill-jars-icon.png" alt="" width="64" height="64">
+        <div><div class="genre"><span data-t="color">Color puzzle</span></div><h2 id="fill-jars-name">Fill Jars</h2></div>
+      </div>
+      <p><span data-t="fill">Match the jars to the next color in the stream before the shelf fills up.</span></p>
+    </div>
+    <a class="download" href="https://play.google.com/store/apps/details?id=com.duvarmobile.beadigo" data-t-aria-label="Fill Jars · {download}" aria-label="Fill Jars · Download on Google Play"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-t="download">Download on Google Play</span></a>
+  </article>
+ </section>
+</main>
+<footer><small><span data-t="ads">Contains ads &amp; in-app purchases</span></small><a href="https://play.google.com/store/apps/developer?id=DUVAR"><span data-t="store">Duvar on Google Play</span> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+<small class="dm-notice"><a href="https://www.geojs.io/privacy/" target="_blank" rel="noopener noreferrer" data-t="geo">Automatic language selection uses GeoJS to estimate your country from your IP address.</a></small>
+<dialog aria-labelledby="watch-title">
+ <div class="dialogtitle"><h2 id="watch-title"></h2><button class="close" type="button" data-t-aria-label="{close}" aria-label="Close video"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <video controls playsinline muted preload="none"></video>
+ <div class="shop"></div>
+</dialog>
+<script>
+(function(){
+ const games=document.querySelector('.games'), cards=Array.from(games.children);
+ const featured=new URLSearchParams(location.search).get('game');
+ const chosen=cards.find(card=>card.dataset.game===featured);
+ if(chosen) games.prepend(chosen);
+ const dialog=document.querySelector('dialog'), player=dialog.querySelector('video');
+ if(!dialog.showModal)return;
+ const clips={
+   'runvok':'media/runvok.mp4',
+   'trap-run-rivals':'media/trap-run-rivals.mp4',
+   'fill-jars':'media/fill-jars.mp4'
+ };
+ cards.forEach(card=>{
+   const button=card.querySelector('.preview');button.hidden=false;
+   button.onclick=()=>{
+     dialog.querySelector('h2').textContent=card.querySelector('h2').textContent;
+     dialog.querySelector('.shop').replaceChildren(card.querySelector('a.download').cloneNode(true));
+     player.setAttribute('aria-label',button.dataset.detail);
+     player.poster=button.querySelector('img').src;
+     player.src=clips[card.dataset.game];
+     dialog.showModal();
+     player.play().catch(()=>{});
+   };
+ });
+ dialog.querySelector('.close').onclick=()=>dialog.close();
+ dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
+ dialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.load()});
+})();
+</script>
+</body></html>
