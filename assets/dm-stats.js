@@ -1,24 +1,12 @@
-/* Add non-personal referral labels only to the three Duvar Mobile store links. */
+/* Duvar Mobile. Store referrals and anonymous daily counters. No persistent state. */
 (() => {
   'use strict';
   if (!['duvarmobile.com','www.duvarmobile.com'].includes(location.hostname) ||
       location.protocol !== 'https:') return;
 
-  // Retire only the prior optional site analytics data, leaving language settings alone.
-  try { localStorage.removeItem('dm-stats-choice-v1'); } catch {}
-  try {
-    for (const pair of document.cookie.split(';')) {
-      const name = pair.trim().split('=')[0];
-      if (!/^dmweb_?ga(?:_0YF71WCT1V)?$/.test(name)) continue;
-      for (const scope of ['', ';Domain=duvarmobile.com']) {
-        document.cookie = name + '=;Path=/;Max-Age=0;Secure' + scope;
-      }
-    }
-  } catch {}
-
   const onPlay = document.body.classList.contains('dm-play');
   const page = onPlay ? 'play' : 'home';
-  const packages = new Set(['com.runvok', 'com.duvarmobile.traprunrivals', 'com.duvarmobile.beadigo']);
+  const packages = new Map([['com.runvok','runvok'], ['com.duvarmobile.traprunrivals','trr'], ['com.duvarmobile.beadigo','fill']]);
   const params = new URLSearchParams(location.search);
   // Keep only a small set of public channel names, never account or click IDs.
   const aliases = new Map([
@@ -73,4 +61,73 @@
       a.href = u.href;
     }
   }
+
+  // Each request is a single aggregate increment. Keep all identifiers, URLs,
+  // timestamps and arbitrary query values out of the payload.
+  if (typeof fetch !== 'function') return;
+  const counter = 'https://duvar-oyun-sayaci.umutcanduvarci.chatgpt.site/v1/count';
+  function count(action,game='-',placement='-',stage='-') {
+    try {
+      void fetch(counter, {
+        method:'POST', mode:'cors', credentials:'omit', redirect:'error',
+        keepalive:true, cache:'no-store', referrerPolicy:'no-referrer',
+        body:[page,channel,game,action,placement,stage].join('|')
+      }).catch(()=>{});
+    } catch {} // Counting must never block playback or navigation.
+  }
+
+  // A view is one visible page load, or one return from the back/forward cache.
+  let viewed=false;
+  function visible(){
+    if(!viewed && !document.hidden && !document.prerendering){
+      viewed=true;
+      count('view');
+    }
+  }
+  document.addEventListener('visibilitychange',visible);
+  document.addEventListener('prerenderingchange',visible);
+  window.addEventListener('pageshow',e=>{ if(e.persisted) viewed=false; visible(); });
+  visible();
+
+  // This state exists only on the open page. The three games never share progress.
+  const watched=new Set(), completed=new Set();
+  const player=onPlay && document.querySelector('dialog video');
+  if(player){
+    const clips=new Map([['media/runvok.mp4','runvok'],['media/trap-run-rivals.mp4','trr'],['media/fill-jars.mp4','fill']]);
+    const clip=()=>clips.get(player.getAttribute('src'));
+    let playing=null;
+    player.addEventListener('emptied',()=>{playing=null});
+    player.addEventListener('playing',()=>{
+      const game=clip();
+      if(!game || playing===game)return;
+      playing=game;
+      watched.add(game);
+      count('start',game);
+    });
+    player.addEventListener('ended',()=>{
+      const game=playing;
+      playing=null;
+      if(!game || game!==clip() || !(player.duration>0))return;
+      let seconds=0;
+      for(let i=0;i<player.played.length;i++)seconds+=player.played.end(i)-player.played.start(i);
+      if(seconds<player.duration*0.95)return;
+      completed.add(game);
+      count('finish',game);
+    });
+  }
+
+  function storeClick(e) {
+    if(!e.isTrusted || e.defaultPrevented || (e.type==='auxclick'?e.button!==1:e.button!==0))return;
+    const link=e.target.closest?.('a.download[href],a.card-btn[href]');
+    if(!link)return;
+    const u=new URL(link.href,location.href);
+    if(u.origin!=='https://play.google.com' || u.pathname!=='/store/apps/details')return;
+    const game=packages.get(u.searchParams.get('id'));
+    if(!game)return;
+    // One increment per action, with two breakdowns. Modal links are cloned dynamically.
+    count('click',game,link.closest('dialog')?'modal':'card',
+          completed.has(game)?'complete':watched.has(game)?'started':'none');
+  }
+  document.addEventListener('click',storeClick,{passive:true});
+  document.addEventListener('auxclick',storeClick,{passive:true});
 })();
