@@ -1,9 +1,0 @@
-.dm-stats{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:0 auto;padding:0 5% 12px;color:#b8c4cd;font:12px/1.55 Arial,sans-serif;text-align:center;max-width:1100px}
-.dm-stats [hidden]{display:none!important}
-.dm-stats span{max-width:65ch;text-wrap:pretty}
-.dm-stats button,.dm-stats a{font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.dm-stats button{background:none;border:0;padding:4px 6px;min-height:32px}
-.dm-stats button[aria-pressed]{padding:6px 13px;border:1px solid #536475;border-radius:50px;min-height:36px;text-decoration:none;color:#e6edf3}
-.dm-stats button[aria-pressed=true],.dm-stats button:hover,.dm-stats a:hover{border-color:#ff973e;color:#ffb777}
-.dm-stats :focus-visible{outline:2px solid #ffb777;outline-offset:3px}
-@media(max-width:760px){.dm-stats span{flex-basis:100%}}
